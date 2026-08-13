@@ -1,0 +1,44 @@
+{
+  "name": "guardrail",
+  "description": "Enforce domain safety / scope guardrails: appends disclaimers, flags uncertainty, and ensures professional consultation guidance.",
+  "category": "meta",
+  "requires_flags": [],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tool_output"
+    ],
+    "properties": {
+      "tool_output": {
+        "type": "object"
+      },
+      "add_disclaimer": {
+        "type": "boolean"
+      },
+      "context_summary": {
+        "type": "string"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "guarded_output",
+      "guardrails"
+    ],
+    "properties": {
+      "guarded_output": {
+        "type": "object"
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "disclaimer": {
+        "type": "string"
+      }
+    }
+  }
+}

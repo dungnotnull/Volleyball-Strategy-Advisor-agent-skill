@@ -1,0 +1,20 @@
+# Volleyball Strategy Advisor - Python dependencies
+#
+# Core runtime has ZERO hard runtime dependencies (stdlib only). Optional
+# packages enable richer configuration, LLM-backed routing, and a test runner.
+
+# Optional: YAML config files (config/defaults.yaml, config/local.yaml).
+# Falls back to hard-coded defaults if absent.
+PyYAML>=6.0
+
+# Optional: pytest test runner. `python tests/test_skill.py` also works
+# standalone without pytest.
+pytest>=7.0
+
+# Optional: property-based testing for MCDA/tool invariants
+# (`tests/test_properties.py`). Degrades to a seeded fuzz fallback if absent.
+hypothesis>=6.0
+
+# Optional: LLM-backed intent router (tools/llm_adapter.py). Only used when
+# VOLLEYBALL_USE_LLM_ROUTER=1 and OPENAI_API_KEY are set. Lazy-imported.
+openai>=1.0.0

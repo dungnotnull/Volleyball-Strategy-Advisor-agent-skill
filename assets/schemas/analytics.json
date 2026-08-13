@@ -1,0 +1,120 @@
+{
+  "name": "analytics",
+  "description": "Apply performance-analytics metrics (side-out percentage, hitting efficiency, reception quality) to evaluate play and surface exploitable gaps.",
+  "category": "tactics.analytics",
+  "requires_flags": [
+    "enable_metrics_evaluation"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "metrics"
+    ],
+    "properties": {
+      "metrics": {
+        "type": "object",
+        "required": [
+          "side_out_percentage",
+          "hitting_efficiency",
+          "reception_quality"
+        ],
+        "properties": {
+          "side_out_percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "hitting_efficiency": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "reception_quality": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "kill_percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "ace_error_differential": {
+            "type": "number"
+          },
+          "block_stuff_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "weights": {
+        "type": "object",
+        "properties": {
+          "side_out_percentage": {
+            "type": "number"
+          },
+          "hitting_efficiency": {
+            "type": "number"
+          },
+          "reception_quality": {
+            "type": "number"
+          }
+        }
+      },
+      "tier": {
+        "type": "string",
+        "enum": [
+          "youth",
+          "competitive",
+          "elite",
+          "womens_elite"
+        ]
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "performance_score",
+      "bands",
+      "methodology"
+    ],
+    "properties": {
+      "performance_score": {
+        "type": "number"
+      },
+      "bands": {
+        "type": "object"
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "scoring": {
+        "type": "object"
+      },
+      "rationale": {
+        "type": "string"
+      },
+      "methodology": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

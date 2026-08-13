@@ -1,0 +1,72 @@
+{
+  "request": "Recommend a blocking scheme against a fast predictable setter",
+  "output_mode": "compact",
+  "estimated_tokens": 1886,
+  "routing_selected": [
+    "blocking",
+    "offensive_system"
+  ],
+  "blocking": {
+    "recommended_scheme": "commit_blocking",
+    "scoring": {
+      "method": "weighted MCDA",
+      "best_band": "high",
+      "options": [
+        {
+          "label": "commit_blocking",
+          "score": 0.795
+        },
+        {
+          "label": "hybrid_read_commit",
+          "score": 0.755
+        },
+        {
+          "label": "read_blocking",
+          "score": 0.629
+        }
+      ]
+    },
+    "methodology": "Blocking-scheme theory (read vs. commit blocking)",
+    "rationale": "Using a weighted MCDA scoring model over positioning-accuracy, deception-resistance, bluff-discouragement, tempo-match, capability-match, setter-tendency-match, and diversity-match criteria (weights {'positioning_accuracy': 0.2, 'deception_resistance': 0.15, 'bluff_discouragement': 0.1, 'tempo_match': 0.2, 'capability_match': 0.15, 'setter_tendency_match': 0.15, 'diversity_match': 0.05}), the 'commit_blocking' scheme scored 0.80 (high) against a fast-tempo, predictable setter.",
+    "citations": [
+      "Beal 1989 (Blocking in Volleyball: A Systematic Approach)",
+      "Palao, Santos & Urena 2007 (Effect of the Setter's Position on the Block in Volleyball)",
+      "Afonso, Mesquita, Marcelino & Silva 2010 (Analysis of the Attack Tempo Determinants in Volleyball)"
+    ],
+    "grounding": {
+      "primary_reference": "blocking",
+      "methodology": "Blocking-scheme theory (read vs. commit blocking)",
+      "retrieved_principles": [
+        {
+          "principle": "**Commit blocking**: the blocker commits early to the most-likely hitter to seal the attack angle. Strong against predictable setters and fast tempo, where there is no time to read (Beal 1989; Afonso et al. 2010).",
+          "relevance": 0.583
+        }
+      ],
+      "applied_checklist": [
+        "Assess blocker height, timing, and court awareness.",
+        "Profile the opponent attack tempo, diversity, and setter tendency."
+      ]
+    },
+    "guardrails": [
+      "Commit blocking is vulnerable to setter dump and back-row attacks; rehearse coverage.",
+      "Read blocking demands high court awareness and late timing; fatigue degrades it."
+    ],
+    "disclaimer": "This advisory output is grounded in established volleyball coaching science and match-analytics research, but remains a planning aid. Confirm recommendations against current match footage, scouting data, squad capability, and referee interpretations, and consult qualified coaching, sports-science, and medical professionals where decisions carry injury, safety, or welfare implications.",
+    "scheme_config": {
+      "scheme": "commit_blocking",
+      "description": "Blocker commits early to a likely hitter. Strong vs fast tempo and predictable setters; vulnerable to setter dump / back-row / overloads.",
+      "blocker_capability": {
+        "block_height": "high",
+        "timing": "high",
+        "court_awareness": "high"
+      },
+      "opponent_attack": {
+        "attack_tempo": "fast",
+        "attack_diversity": "low",
+        "setter_tendency": "predictable"
+      },
+      "middle_blocker_role": "Middle commits early to the most-likely hitter to seal the attack angle.",
+      "communication_trigger": "Setter-contact read call (e.g. 'go' / 'hold') to coordinate the double block."
+    }
+  }
+}

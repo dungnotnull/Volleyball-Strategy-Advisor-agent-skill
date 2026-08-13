@@ -1,0 +1,58 @@
+{
+  "name": "plan",
+  "description": "Orchestration tool: produces a unified tactical game plan by sequencing relevant specialist tools for multi-area requests.",
+  "category": "meta",
+  "requires_flags": [],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "request",
+      "roster_profile"
+    ],
+    "properties": {
+      "request": {
+        "type": "string",
+        "minLength": 3
+      },
+      "roster_profile": {
+        "type": "object"
+      },
+      "areas": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "offensive_system",
+            "serve_receive",
+            "blocking",
+            "defense",
+            "analytics",
+            "training",
+            "opponent"
+          ]
+        }
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "game_plan",
+      "methodology"
+    ],
+    "properties": {
+      "game_plan": {
+        "type": "object"
+      },
+      "methodology": {
+        "type": "string"
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

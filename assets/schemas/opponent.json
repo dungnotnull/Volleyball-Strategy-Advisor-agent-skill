@@ -1,0 +1,114 @@
+{
+  "name": "opponent",
+  "description": "Analyze opponent tendencies (attack patterns, setter tendencies) and suggest exploitable adjustments across offence, blocking, and defence.",
+  "category": "tactics.opponent",
+  "requires_flags": [
+    "enable_opponent_analysis"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "opponent_tendencies"
+    ],
+    "properties": {
+      "opponent_tendencies": {
+        "type": "object",
+        "required": [
+          "setter_tendency",
+          "attack_distribution"
+        ],
+        "properties": {
+          "setter_tendency": {
+            "type": "string",
+            "enum": [
+              "predictable",
+              "balanced",
+              "deceptive"
+            ]
+          },
+          "attack_distribution": {
+            "type": "string",
+            "enum": [
+              "outside_heavy",
+              "middle_heavy",
+              "back_heavy",
+              "balanced"
+            ]
+          },
+          "serve_type": {
+            "type": "string",
+            "enum": [
+              "float",
+              "jump_topspin",
+              "short",
+              "hybrid"
+            ]
+          },
+          "block_readiness": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "tip_frequency": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "attack_tempo": {
+            "type": "string",
+            "enum": [
+              "slow",
+              "medium",
+              "fast"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "exploitable_adjustments",
+      "methodology"
+    ],
+    "properties": {
+      "exploitable_adjustments": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "priority_adjustments": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "rationale": {
+        "type": "string"
+      },
+      "methodology": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

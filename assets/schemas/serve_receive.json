@@ -1,0 +1,86 @@
+{
+  "name": "serve_receive",
+  "description": "Design serve-receive formations and passing-strategy recommendations for a given passer quality and opponent serve type.",
+  "category": "tactics.offense",
+  "requires_flags": [],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "passer_quality",
+      "opponent_serve"
+    ],
+    "properties": {
+      "passer_quality": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "opponent_serve": {
+        "type": "string",
+        "enum": [
+          "float",
+          "jump_topspin",
+          "short",
+          "hybrid"
+        ]
+      },
+      "formation": {
+        "type": "string",
+        "enum": [
+          "W",
+          "U",
+          "three_person",
+          "two_person",
+          "any"
+        ]
+      },
+      "libero_receiving": {
+        "type": "boolean"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "recommended_formation",
+      "formation_config",
+      "scoring",
+      "methodology"
+    ],
+    "properties": {
+      "recommended_formation": {
+        "type": "string"
+      },
+      "formation_config": {
+        "type": "object"
+      },
+      "passing_strategy": {
+        "type": "object"
+      },
+      "scoring": {
+        "type": "object"
+      },
+      "rationale": {
+        "type": "string"
+      },
+      "methodology": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

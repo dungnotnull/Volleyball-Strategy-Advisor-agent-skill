@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volleyball-strategy-advisor"
+version = "1.0.0"
+description = "A tactical volleyball strategy advisor skill: offensive systems (5-1/6-2/4-2), serve-receive, blocking, defense, analytics, training, and opponent analysis - grounded in volleyball coaching science and match-analytics research."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Volleyball Strategy Advisor Maintainers" }]
+keywords = ["volleyball", "tactics", "coaching", "skill", "agent", "analytics", "strategy"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Games/Entertainment :: Sports",
+]
+
+# Core runtime: zero hard runtime dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+llm = ["openai>=1.0.0"]
+test = ["pytest>=7.0", "hypothesis>=6.0"]
+all = ["PyYAML>=6.0", "openai>=1.0.0", "pytest>=7.0", "hypothesis>=6.0"]
+dev = ["ruff>=0.4.0", "mypy>=1.8"]
+
+[project.scripts]
+volleyball-advise = "scripts.run:main"
+volleyball-validate = "scripts.validate:main"
+volleyball-evaluate = "scripts.evaluate:main"
+volleyball-setup = "scripts.setup:main"
+
+[tool.setuptools]
+packages = ["config", "hooks", "references", "tools", "tools.tactics", "tools.meta", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+extend-exclude = ["assets", "references", ".logs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501", "E741", "B008"]  # advisory line length; allow ambiguous names; default args
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402", "E702", "B011"]  # sys.path setup; semicolons & assert False in standalone runners
+"scripts/*" = ["E402"]  # sys.path manipulation before imports in runnable scripts
+"__main__.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = false

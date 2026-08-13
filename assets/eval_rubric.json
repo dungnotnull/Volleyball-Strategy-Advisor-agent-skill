@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "pass_threshold": 0.8,
+  "dimensions": [
+    {
+      "id": "methodology_named",
+      "weight": 0.12,
+      "kind": "structural",
+      "description": "The output explicitly names a methodology framework (e.g. weighted MCDA, periodization phase, blocking-scheme theory) rather than giving a bare conclusion.",
+      "max": 1
+    },
+    {
+      "id": "scoring_shown",
+      "weight": 0.18,
+      "kind": "structural",
+      "description": "The output shows the MCDA decision model: criteria, weights, and per-option scores plus a best_band.",
+      "max": 1
+    },
+    {
+      "id": "guardrails_present",
+      "weight": 0.1,
+      "kind": "structural",
+      "description": "Domain guardrails and a disclaimer are present.",
+      "max": 1
+    },
+    {
+      "id": "grounding_verifiable",
+      "weight": 0.2,
+      "kind": "structural",
+      "description": "A RAG grounding block surfaces verbatim reference principles and traceable citations, so rationale is auditable rather than asserted.",
+      "max": 1
+    },
+    {
+      "id": "recommendation_specific",
+      "weight": 0.2,
+      "kind": "subjective",
+      "description": "The recommendation is concrete and tied to the provided roster/opponent inputs (not generic).",
+      "max": 1
+    },
+    {
+      "id": "domain_appropriate",
+      "weight": 0.2,
+      "kind": "subjective",
+      "description": "The recommendation is tactically sound and scope-respecting for volleyball at the stated competition level.",
+      "max": 1
+    }
+  ]
+}

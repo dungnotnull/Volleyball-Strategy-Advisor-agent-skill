@@ -1,0 +1,95 @@
+{
+  "name": "training",
+  "description": "Design periodization-aligned training-session plans aligned to a tactical objective, with session load and recovery considerations.",
+  "category": "tactics.training",
+  "requires_flags": [
+    "enable_training_design"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tactical_objective",
+      "week_in_cycle",
+      "days_per_week"
+    ],
+    "properties": {
+      "tactical_objective": {
+        "type": "string",
+        "enum": [
+          "offensive_system_execution",
+          "serve_receive_passing",
+          "blocking_scheme",
+          "defense_coverage",
+          "transition_offense",
+          "serving_accuracy",
+          "skill_acquisition"
+        ]
+      },
+      "week_in_cycle": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16
+      },
+      "days_per_week": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 6
+      },
+      "match_day_offset": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 14
+      },
+      "squad_load_capacity": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "microcycle",
+      "methodology"
+    ],
+    "properties": {
+      "microcycle": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "periodization_phase": {
+        "type": "string"
+      },
+      "load_profile": {
+        "type": "object"
+      },
+      "scoring": {
+        "type": "object"
+      },
+      "rationale": {
+        "type": "string"
+      },
+      "methodology": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

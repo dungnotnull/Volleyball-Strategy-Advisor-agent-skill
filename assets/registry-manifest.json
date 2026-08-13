@@ -1,0 +1,877 @@
+[
+  {
+    "name": "offensive_system",
+    "description": "Design and evaluate offensive systems (5-1, 6-2, 4-2) for a given roster profile; recommends the system, rotation/lineup configuration, and attack-tempo alignment.",
+    "category": "tactics.offense",
+    "requires_flags": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "roster_profile"
+      ],
+      "properties": {
+        "roster_profile": {
+          "type": "object",
+          "required": [
+            "setters_available",
+            "setter_quality",
+            "hitter_depth"
+          ],
+          "properties": {
+            "setters_available": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "setter_quality": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "hitter_depth": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "attack_tempo": {
+              "type": "string",
+              "enum": [
+                "slow",
+                "medium",
+                "fast"
+              ]
+            },
+            "team_level": {
+              "type": "string",
+              "enum": [
+                "youth",
+                "competitive",
+                "elite"
+              ]
+            }
+          }
+        },
+        "preferred_system": {
+          "type": "string",
+          "enum": [
+            "5-1",
+            "6-2",
+            "4-2",
+            "any"
+          ]
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "recommended_system",
+        "system_config",
+        "scoring",
+        "methodology"
+      ],
+      "properties": {
+        "recommended_system": {
+          "type": "string"
+        },
+        "system_config": {
+          "type": "object"
+        },
+        "scoring": {
+          "type": "object"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "serve_receive",
+    "description": "Design serve-receive formations and passing-strategy recommendations for a given passer quality and opponent serve type.",
+    "category": "tactics.offense",
+    "requires_flags": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "passer_quality",
+        "opponent_serve"
+      ],
+      "properties": {
+        "passer_quality": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "opponent_serve": {
+          "type": "string",
+          "enum": [
+            "float",
+            "jump_topspin",
+            "short",
+            "hybrid"
+          ]
+        },
+        "formation": {
+          "type": "string",
+          "enum": [
+            "W",
+            "U",
+            "three_person",
+            "two_person",
+            "any"
+          ]
+        },
+        "libero_receiving": {
+          "type": "boolean"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "recommended_formation",
+        "formation_config",
+        "scoring",
+        "methodology"
+      ],
+      "properties": {
+        "recommended_formation": {
+          "type": "string"
+        },
+        "formation_config": {
+          "type": "object"
+        },
+        "passing_strategy": {
+          "type": "object"
+        },
+        "scoring": {
+          "type": "object"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "blocking",
+    "description": "Design blocking-scheme strategy (read blocking, commit blocking, hybrid) and evaluate trade-offs against blocker capability and the opponent attack profile.",
+    "category": "tactics.defense",
+    "requires_flags": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "blocker_capability",
+        "opponent_attack"
+      ],
+      "properties": {
+        "blocker_capability": {
+          "type": "object",
+          "required": [
+            "block_height",
+            "timing"
+          ],
+          "properties": {
+            "block_height": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "timing": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "court_awareness": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          }
+        },
+        "opponent_attack": {
+          "type": "object",
+          "required": [
+            "attack_tempo",
+            "setter_tendency"
+          ],
+          "properties": {
+            "attack_tempo": {
+              "type": "string",
+              "enum": [
+                "slow",
+                "medium",
+                "fast"
+              ]
+            },
+            "attack_diversity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "setter_tendency": {
+              "type": "string",
+              "enum": [
+                "predictable",
+                "balanced",
+                "deceptive"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "recommended_scheme",
+        "scheme_config",
+        "scoring",
+        "methodology"
+      ],
+      "properties": {
+        "recommended_scheme": {
+          "type": "string"
+        },
+        "scheme_config": {
+          "type": "object"
+        },
+        "trade_offs": {
+          "type": "object"
+        },
+        "scoring": {
+          "type": "object"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "defense",
+    "description": "Design back-row defensive formations (perimeter, rotation, man-up/deep, base) and evaluate trade-offs against squad capability and the opponent attack profile.",
+    "category": "tactics.defense",
+    "requires_flags": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "squad_profile",
+        "opponent_profile"
+      ],
+      "properties": {
+        "squad_profile": {
+          "type": "object",
+          "required": [
+            "dig_skill",
+            "court_coverage"
+          ],
+          "properties": {
+            "dig_skill": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "court_coverage": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "libero_quality": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "communication": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          }
+        },
+        "opponent_profile": {
+          "type": "object",
+          "required": [
+            "attack_zones",
+            "tip_frequency"
+          ],
+          "properties": {
+            "attack_zones": {
+              "type": "string",
+              "enum": [
+                "outside_heavy",
+                "middle_heavy",
+                "back_heavy",
+                "balanced"
+              ]
+            },
+            "tip_frequency": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "attack_tempo": {
+              "type": "string",
+              "enum": [
+                "slow",
+                "medium",
+                "fast"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "recommended_formation",
+        "formation_config",
+        "scoring",
+        "methodology"
+      ],
+      "properties": {
+        "recommended_formation": {
+          "type": "string"
+        },
+        "formation_config": {
+          "type": "object"
+        },
+        "scoring": {
+          "type": "object"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "analytics",
+    "description": "Apply performance-analytics metrics (side-out percentage, hitting efficiency, reception quality) to evaluate play and surface exploitable gaps.",
+    "category": "tactics.analytics",
+    "requires_flags": [
+      "enable_metrics_evaluation"
+    ],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "metrics"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "required": [
+            "side_out_percentage",
+            "hitting_efficiency",
+            "reception_quality"
+          ],
+          "properties": {
+            "side_out_percentage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "hitting_efficiency": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "reception_quality": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "kill_percentage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "ace_error_differential": {
+              "type": "number"
+            },
+            "block_stuff_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "weights": {
+          "type": "object",
+          "properties": {
+            "side_out_percentage": {
+              "type": "number"
+            },
+            "hitting_efficiency": {
+              "type": "number"
+            },
+            "reception_quality": {
+              "type": "number"
+            }
+          }
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "youth",
+            "competitive",
+            "elite",
+            "womens_elite"
+          ]
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "performance_score",
+        "bands",
+        "methodology"
+      ],
+      "properties": {
+        "performance_score": {
+          "type": "number"
+        },
+        "bands": {
+          "type": "object"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "scoring": {
+          "type": "object"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "training",
+    "description": "Design periodization-aligned training-session plans aligned to a tactical objective, with session load and recovery considerations.",
+    "category": "tactics.training",
+    "requires_flags": [
+      "enable_training_design"
+    ],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "tactical_objective",
+        "week_in_cycle",
+        "days_per_week"
+      ],
+      "properties": {
+        "tactical_objective": {
+          "type": "string",
+          "enum": [
+            "offensive_system_execution",
+            "serve_receive_passing",
+            "blocking_scheme",
+            "defense_coverage",
+            "transition_offense",
+            "serving_accuracy",
+            "skill_acquisition"
+          ]
+        },
+        "week_in_cycle": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "days_per_week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "match_day_offset": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 14
+        },
+        "squad_load_capacity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "microcycle",
+        "methodology"
+      ],
+      "properties": {
+        "microcycle": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "periodization_phase": {
+          "type": "string"
+        },
+        "load_profile": {
+          "type": "object"
+        },
+        "scoring": {
+          "type": "object"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "opponent",
+    "description": "Analyze opponent tendencies (attack patterns, setter tendencies) and suggest exploitable adjustments across offence, blocking, and defence.",
+    "category": "tactics.opponent",
+    "requires_flags": [
+      "enable_opponent_analysis"
+    ],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "opponent_tendencies"
+      ],
+      "properties": {
+        "opponent_tendencies": {
+          "type": "object",
+          "required": [
+            "setter_tendency",
+            "attack_distribution"
+          ],
+          "properties": {
+            "setter_tendency": {
+              "type": "string",
+              "enum": [
+                "predictable",
+                "balanced",
+                "deceptive"
+              ]
+            },
+            "attack_distribution": {
+              "type": "string",
+              "enum": [
+                "outside_heavy",
+                "middle_heavy",
+                "back_heavy",
+                "balanced"
+              ]
+            },
+            "serve_type": {
+              "type": "string",
+              "enum": [
+                "float",
+                "jump_topspin",
+                "short",
+                "hybrid"
+              ]
+            },
+            "block_readiness": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "tip_frequency": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "attack_tempo": {
+              "type": "string",
+              "enum": [
+                "slow",
+                "medium",
+                "fast"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "exploitable_adjustments",
+        "methodology"
+      ],
+      "properties": {
+        "exploitable_adjustments": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "priority_adjustments": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "plan",
+    "description": "Orchestration tool: produces a unified tactical game plan by sequencing relevant specialist tools for multi-area requests.",
+    "category": "meta",
+    "requires_flags": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "request",
+        "roster_profile"
+      ],
+      "properties": {
+        "request": {
+          "type": "string",
+          "minLength": 3
+        },
+        "roster_profile": {
+          "type": "object"
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "offensive_system",
+              "serve_receive",
+              "blocking",
+              "defense",
+              "analytics",
+              "training",
+              "opponent"
+            ]
+          }
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "game_plan",
+        "methodology"
+      ],
+      "properties": {
+        "game_plan": {
+          "type": "object"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "guardrail",
+    "description": "Enforce domain safety / scope guardrails: appends disclaimers, flags uncertainty, and ensures professional consultation guidance.",
+    "category": "meta",
+    "requires_flags": [],
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "tool_output"
+      ],
+      "properties": {
+        "tool_output": {
+          "type": "object"
+        },
+        "add_disclaimer": {
+          "type": "boolean"
+        },
+        "context_summary": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "guarded_output",
+        "guardrails"
+      ],
+      "properties": {
+        "guarded_output": {
+          "type": "object"
+        },
+        "guardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disclaimer": {
+          "type": "string"
+        }
+      }
+    }
+  }
+]

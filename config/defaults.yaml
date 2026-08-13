@@ -1,0 +1,27 @@
+# Volleyball Strategy Advisor - default configuration.
+# Override any key via environment variables (prefix VOLLEYBALL_) or a
+# co-located ``local.yaml`` file (gitignored). See config/settings.py for the
+# full precedence and available environment mappings.
+
+environment: development
+log_level: INFO
+
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.2          # low temperature for deterministic tactical advice
+  max_tokens: 2048
+  timeout_seconds: 30
+  max_retries: 3
+  retry_backoff_base: 1.5
+
+flags:
+  enable_chain_of_thought_routing: true
+  enable_fallback_to_generic: true
+  enable_structured_logging: true
+  enable_metrics_evaluation: true
+  enable_opponent_analysis: true
+  enable_training_design: true
+  enforce_guardrails: true
+  include_citations: true
+  strict_schema_validation: true

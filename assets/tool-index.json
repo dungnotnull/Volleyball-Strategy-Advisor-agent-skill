@@ -1,0 +1,62 @@
+[
+  {
+    "name": "offensive_system",
+    "description": "Design and evaluate offensive systems (5-1, 6-2, 4-2) for a given roster profile; recommends the system, rotation/lineup configuration, and attack-tempo alignment.",
+    "category": "tactics.offense",
+    "requires_flags": []
+  },
+  {
+    "name": "serve_receive",
+    "description": "Design serve-receive formations and passing-strategy recommendations for a given passer quality and opponent serve type.",
+    "category": "tactics.offense",
+    "requires_flags": []
+  },
+  {
+    "name": "blocking",
+    "description": "Design blocking-scheme strategy (read blocking, commit blocking, hybrid) and evaluate trade-offs against blocker capability and the opponent attack profile.",
+    "category": "tactics.defense",
+    "requires_flags": []
+  },
+  {
+    "name": "defense",
+    "description": "Design back-row defensive formations (perimeter, rotation, man-up/deep, base) and evaluate trade-offs against squad capability and the opponent attack profile.",
+    "category": "tactics.defense",
+    "requires_flags": []
+  },
+  {
+    "name": "analytics",
+    "description": "Apply performance-analytics metrics (side-out percentage, hitting efficiency, reception quality) to evaluate play and surface exploitable gaps.",
+    "category": "tactics.analytics",
+    "requires_flags": [
+      "enable_metrics_evaluation"
+    ]
+  },
+  {
+    "name": "training",
+    "description": "Design periodization-aligned training-session plans aligned to a tactical objective, with session load and recovery considerations.",
+    "category": "tactics.training",
+    "requires_flags": [
+      "enable_training_design"
+    ]
+  },
+  {
+    "name": "opponent",
+    "description": "Analyze opponent tendencies (attack patterns, setter tendencies) and suggest exploitable adjustments across offence, blocking, and defence.",
+    "category": "tactics.opponent",
+    "requires_flags": [
+      "enable_opponent_analysis"
+    ]
+  },
+  {
+    "name": "plan",
+    "description": "Orchestration tool: produces a unified tactical game plan by sequencing relevant specialist tools for multi-area requests.",
+    "category": "meta",
+    "requires_flags": []
+  },
+  {
+    "name": "guardrail",
+    "description": "Enforce domain safety / scope guardrails: appends disclaimers, flags uncertainty, and ensures professional consultation guidance.",
+    "category": "meta",
+    "requires_flags": []
+  }
+]

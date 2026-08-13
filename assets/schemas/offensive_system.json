@@ -1,0 +1,108 @@
+{
+  "name": "offensive_system",
+  "description": "Design and evaluate offensive systems (5-1, 6-2, 4-2) for a given roster profile; recommends the system, rotation/lineup configuration, and attack-tempo alignment.",
+  "category": "tactics.offense",
+  "requires_flags": [],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "roster_profile"
+    ],
+    "properties": {
+      "roster_profile": {
+        "type": "object",
+        "required": [
+          "setters_available",
+          "setter_quality",
+          "hitter_depth"
+        ],
+        "properties": {
+          "setters_available": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "setter_quality": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "hitter_depth": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "attack_tempo": {
+            "type": "string",
+            "enum": [
+              "slow",
+              "medium",
+              "fast"
+            ]
+          },
+          "team_level": {
+            "type": "string",
+            "enum": [
+              "youth",
+              "competitive",
+              "elite"
+            ]
+          }
+        }
+      },
+      "preferred_system": {
+        "type": "string",
+        "enum": [
+          "5-1",
+          "6-2",
+          "4-2",
+          "any"
+        ]
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "recommended_system",
+      "system_config",
+      "scoring",
+      "methodology"
+    ],
+    "properties": {
+      "recommended_system": {
+        "type": "string"
+      },
+      "system_config": {
+        "type": "object"
+      },
+      "scoring": {
+        "type": "object"
+      },
+      "rationale": {
+        "type": "string"
+      },
+      "methodology": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

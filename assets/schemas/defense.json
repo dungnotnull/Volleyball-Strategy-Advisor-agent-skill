@@ -1,0 +1,128 @@
+{
+  "name": "defense",
+  "description": "Design back-row defensive formations (perimeter, rotation, man-up/deep, base) and evaluate trade-offs against squad capability and the opponent attack profile.",
+  "category": "tactics.defense",
+  "requires_flags": [],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "squad_profile",
+      "opponent_profile"
+    ],
+    "properties": {
+      "squad_profile": {
+        "type": "object",
+        "required": [
+          "dig_skill",
+          "court_coverage"
+        ],
+        "properties": {
+          "dig_skill": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "court_coverage": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "libero_quality": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "communication": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      },
+      "opponent_profile": {
+        "type": "object",
+        "required": [
+          "attack_zones",
+          "tip_frequency"
+        ],
+        "properties": {
+          "attack_zones": {
+            "type": "string",
+            "enum": [
+              "outside_heavy",
+              "middle_heavy",
+              "back_heavy",
+              "balanced"
+            ]
+          },
+          "tip_frequency": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "attack_tempo": {
+            "type": "string",
+            "enum": [
+              "slow",
+              "medium",
+              "fast"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "recommended_formation",
+      "formation_config",
+      "scoring",
+      "methodology"
+    ],
+    "properties": {
+      "recommended_formation": {
+        "type": "string"
+      },
+      "formation_config": {
+        "type": "object"
+      },
+      "scoring": {
+        "type": "object"
+      },
+      "rationale": {
+        "type": "string"
+      },
+      "methodology": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

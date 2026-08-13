@@ -1,0 +1,16 @@
+.git/
+.github/
+.hypothesis/
+.pytest_cache/
+.logs/
+**/__pycache__/
+*.pyc
+*.egg-info/
+.env
+config/local.yaml
+evaluation-report.md
+.gitignore
+.idea/
+.vscode/
+Dockerfile
+.dockerignore

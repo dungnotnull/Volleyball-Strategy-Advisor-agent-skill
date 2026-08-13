@@ -1,0 +1,122 @@
+{
+  "name": "blocking",
+  "description": "Design blocking-scheme strategy (read blocking, commit blocking, hybrid) and evaluate trade-offs against blocker capability and the opponent attack profile.",
+  "category": "tactics.defense",
+  "requires_flags": [],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "blocker_capability",
+      "opponent_attack"
+    ],
+    "properties": {
+      "blocker_capability": {
+        "type": "object",
+        "required": [
+          "block_height",
+          "timing"
+        ],
+        "properties": {
+          "block_height": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "timing": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "court_awareness": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      },
+      "opponent_attack": {
+        "type": "object",
+        "required": [
+          "attack_tempo",
+          "setter_tendency"
+        ],
+        "properties": {
+          "attack_tempo": {
+            "type": "string",
+            "enum": [
+              "slow",
+              "medium",
+              "fast"
+            ]
+          },
+          "attack_diversity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "setter_tendency": {
+            "type": "string",
+            "enum": [
+              "predictable",
+              "balanced",
+              "deceptive"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "recommended_scheme",
+      "scheme_config",
+      "scoring",
+      "methodology"
+    ],
+    "properties": {
+      "recommended_scheme": {
+        "type": "string"
+      },
+      "scheme_config": {
+        "type": "object"
+      },
+      "trade_offs": {
+        "type": "object"
+      },
+      "scoring": {
+        "type": "object"
+      },
+      "rationale": {
+        "type": "string"
+      },
+      "methodology": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "guardrails": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
